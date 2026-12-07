@@ -1,5 +1,7 @@
 const userController = require("../controllers/userController");
 const sendResponse = require("../utils/sendResponse");
+const fs = require("fs");
+const path = require("path");
 
 async function UserRoutes(req,res){
     const url = new URL(
@@ -9,12 +11,43 @@ async function UserRoutes(req,res){
 
     const pathname = url.pathname;
     // /login
-    if(req.method == "POST",pathname==='/login'){
-        return userController.login(req,res);
+    if(req.method == "POST" && pathname==='/api/login'){
+        return userController.loginlogic(req,res);
+    } if (req.method === "GET" && pathname === "/login"){
+        const filePath = path.join(__dirname, "../View/HTML/login.html");
+
+        const html = fs.readFileSync(filePath);
+
+        res.writeHead(200, { "Content-Type": "text/html" });
+        return res.end(html);
+    }
+    // Serve CSS files
+    if (req.method === "GET" && pathname.startsWith("/CSS/")) {
+        const cssPath = path.join(__dirname, "../View", pathname);
+        if (fs.existsSync(cssPath)) {
+            const css = fs.readFileSync(cssPath);
+            res.writeHead(200, { "Content-Type": "text/css" });
+            return res.end(css);
+        }
+    }
+
+// Serve JS files
+    if (req.method === "GET" && pathname.startsWith("/Js/")) {
+        const jsPath = path.join(__dirname, "../View", pathname);
+        if (fs.existsSync(jsPath)) {
+            const js = fs.readFileSync(jsPath);
+            res.writeHead(200, { "Content-Type": "application/javascript" });
+            return res.end(js);
+        }
     }
     // /register
-    if(req.method == "POST",pathname==='/register'){
+    if(req.method == "POST" && pathname==='/api/register'){
         return userController.register(req,res);
+    }if(req.method === "GET" && pathname === "/register"){
+        const filePath = path.join(__dirname, "../View/HTML/register.html");
+        const html = fs.readFileSync(filePath);
+        res.writeHead(200, { "Content-Type": "text/html" });
+        return res.end(html);
     }
     // undefined
     sendResponse(res, 404, {
@@ -22,3 +55,4 @@ async function UserRoutes(req,res){
         message: "Route not found"
     });
 }
+module.exports = UserRoutes;

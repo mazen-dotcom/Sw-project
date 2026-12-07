@@ -4,7 +4,7 @@ const sendresponse =require("../utils/sendResponse");
 const {ifUserexist, getuserid, createUser,login} = require("../models/userModel");
 const {randomuuid}=require("crypto");
 //login part
-async function login(req,res) {
+async function loginlogic(req,res) {
     const body = await readbody(req);
     if (!body.email || !body.password || typeof body.password !== "string" || typeof body.email !== "string") {
         return sendresponse(res, 400, {
@@ -29,7 +29,7 @@ async function login(req,res) {
         } else if (response) {
             const userid = getuserid(body.email);
             return sendresponse(res, 200, {
-                userid: userid,
+                "userid": userid,
             });
 
         }
@@ -41,9 +41,9 @@ async function login(req,res) {
 async function register(req,res) {
     const body = await readbody(req);
     if (!body.email || !body.password || typeof body.password !== "string" || typeof body.email !== "string" || typeof body.username !== "string" || !body.username) {
-        return sendresponse(res, 400, {
+        return sendresponse(res, 501, {
             success: false,
-            message: "Invalid email or password"
+            message: "wrong on data format"
         });
     }
   const  exists=await ifUserexist(body.email);
@@ -63,13 +63,13 @@ async function register(req,res) {
             })
         }else {
             return sendresponse(res, 201, {
-                userid:userid,
+                "userid":userid,
             })
         }
     }
 }
 module.exports = {
-    login,
+    loginlogic,
     register
 }
 

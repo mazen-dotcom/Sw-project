@@ -127,6 +127,7 @@ CREATE TABLE IF NOT EXISTS `Notifications` (
     `Message` VARCHAR(1000) NOT NULL,
     `Type` VARCHAR(30) NOT NULL,
     `CreatedAt` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `IsRead` TINYINT(1) NOT NULL DEFAULT 0,
     PRIMARY KEY (`NotificationId`),
     CONSTRAINT `fk_notifications_user`
         FOREIGN KEY (`UserId`)
@@ -143,6 +144,11 @@ CREATE TABLE IF NOT EXISTS `Notifications` (
         ),
     INDEX `idx_notifications_user_id` (`UserId`)
 ) ENGINE = InnoDB;
+
+-- For an existing Notifications table created before IsRead was added
+-- (MariaDB/XAMPP syntax):
+ALTER TABLE `Notifications`
+    ADD COLUMN IF NOT EXISTS `IsRead` TINYINT(1) NOT NULL DEFAULT 0 AFTER `CreatedAt`;
 
 -- Example: create a user with a database-generated UUID.
 -- INSERT INTO `Users` (`UserId`, `Name`, `Email`, `PasswordHash`)

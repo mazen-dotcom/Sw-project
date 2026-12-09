@@ -2,6 +2,7 @@
 const http = require("http");
 const userRoutes = require("./routes/userRoutes");
 const goalRoutes = require("./routes/goalRoute");
+const notificationRoutes = require("./routes/notificationRoute");
 const sendResponse = require("./utils/sendResponse");
 
 const server = http.createServer(async (req, res) => {
@@ -9,7 +10,11 @@ const server = http.createServer(async (req, res) => {
         await userRoutes(req, res);
 
         if (!res.writableEnded) {
-            const handled = await goalRoutes(req, res);
+            await goalRoutes(req, res);
+        }
+
+        if (!res.writableEnded) {
+            const handled = await notificationRoutes(req, res);
 
             if (!handled && !res.writableEnded) {
                 sendResponse(res, 404, {

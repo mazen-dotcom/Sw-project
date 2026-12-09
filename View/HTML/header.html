@@ -463,6 +463,27 @@
       color: var(--text-secondary);
     }
 
+    .unread-count-badge[hidden] {
+      display: none;
+    }
+
+    .notification-state-item {
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .notification-item[data-notification-id].unread {
+      cursor: pointer;
+    }
+
+    .mark-read-btn:disabled {
+      color: var(--text-muted);
+      cursor: default;
+      text-decoration: none;
+    }
+
     /* ==========================================
        4. USER PROFILE DISPLAY & SIGN OUT (UC-03)
        ========================================== */
@@ -727,13 +748,13 @@
 
         <!-- Notification Bell & Drawer (UC-16, UC-25, UC-34) -->
         <div class="notification-wrapper">
-          <input type="checkbox" id="notifToggle" class="drawer-toggle-checkbox" checked />
+          <input type="checkbox" id="notifToggle" class="drawer-toggle-checkbox" />
           <label for="notifToggle" class="notification-bell-btn" title="Toggle Notifications Drawer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
               <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
             </svg>
-            <span class="unread-count-badge" id="unreadCount">4</span>
+            <span class="unread-count-badge" id="unreadCount" hidden>0</span>
           </label>
 
           <!-- Notification Drawer -->
@@ -741,59 +762,13 @@
             <div class="drawer-header">
               <div>
                 <div class="drawer-title">Notifications &amp; Alerts</div>
-                <div class="drawer-subtitle">NotificationRepository &bull; userId: usr_20240452</div>
+                <div class="drawer-subtitle" id="notificationSubtitle">Your recent alerts</div>
               </div>
               <button type="button" class="mark-read-btn" id="clearUnreadBtn">Mark all read</button>
             </div>
 
-            <ul class="notification-list">
-              <!-- 1. BUDGET_EXCEEDED (UC-34) -->
-              <li class="notification-item unread">
-                <div class="notification-top">
-                  <span class="notif-badge budget-exceeded">BUDGET_EXCEEDED</span>
-                  <span class="notif-timestamp">2026-12-04 14:20</span>
-                </div>
-                <p class="notif-message">
-                  <strong>Food &amp; Dining (Monthly)</strong> spending ($540.00) has exceeded your allocated budget of $500.00.
-                </p>
-                <span class="notif-uc-ref">Triggered by BudgetAlertService &bull; </span>
-              </li>
-
-              <!-- 2. BUDGET_THRESHOLD (UC-34) -->
-              <li class="notification-item unread">
-                <div class="notification-top">
-                  <span class="notif-badge budget-threshold">BUDGET_THRESHOLD</span>
-                  <span class="notif-timestamp">2026-12-04 11:05</span>
-                </div>
-                <p class="notif-message">
-                  <strong>Transport (Monthly)</strong> spending reached 85% ($170.00 / $200.00), crossing your configured threshold.
-                </p>
-                <span class="notif-uc-ref">Triggered by BudgetAlertService &bull; </span>
-              </li>
-
-              <!-- 3. CONFLICT_ALERT (UC-16) -->
-              <li class="notification-item unread">
-                <div class="notification-top">
-                  <span class="notif-badge conflict-alert">CONFLICT_ALERT</span>
-                  <span class="notif-timestamp">2026-12-04 09:45</span>
-                </div>
-                <p class="notif-message">
-                  Task <strong>"Submit Software Engineering Phase 2"</strong> overlaps with Appointment <strong>"Advisor Meeting (10:00–11:00)"</strong>.
-                </p>
-                <span class="notif-uc-ref">Triggered by SchedulingService &bull; </span>
-              </li>
-
-              <!-- 4. EVENT_REMINDER (UC-25) -->
-              <li class="notification-item unread">
-                <div class="notification-top">
-                  <span class="notif-badge event-reminder">EVENT_REMINDER</span>
-                  <span class="notif-timestamp">2026-12-04 08:30</span>
-                </div>
-                <p class="notif-message">
-                  Upcoming Event: <strong>"Project Team Demo Presentation"</strong> starts in 30 minutes (09:00 AM).
-                </p>
-                <span class="notif-uc-ref">Configured Lead Time: PT30M &bull; </span>
-              </li>
+            <ul class="notification-list" id="notificationList" aria-live="polite">
+              <li class="notification-item notification-state-item">Loading notifications...</li>
             </ul>
           </div>
         </div>
@@ -810,7 +785,7 @@
         </div>
 
         <!-- Sign Out Button (UC-03 -> AuthController.signOut() -> /login) -->
-        <a href="login.html" class="sign-out-btn" id="signOutBtn" title="End session and return to /login (UC-03)">
+        <a href="http://localhost:3001/login" class="sign-out-btn" id="signOutBtn" title="End session and return to /login (UC-03)" onclick="document.cookie = 'userId=; Path=/; Max-Age=0; SameSite=Lax';">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
             <polyline points="16 17 21 12 16 7"></polyline>
@@ -831,6 +806,8 @@
     const headerPageTitle = document.getElementById('headerPageTitle');
     const headerRouteBadge = document.getElementById('headerRouteBadge');
     const outletHeading = document.getElementById('outletHeading');
+    const signOutBtn = document.getElementById('signOutBtn');
+
 
     navLinks.forEach((link) => {
       link.addEventListener('click', (e) => {
@@ -860,13 +837,8 @@
       badge.style.backgroundColor = '#64748b';
     });
 
-    // Sign Out handler (UC-03: AuthController.signOut() -> /login)
-    document.getElementById('signOutBtn').addEventListener('click', (e) => {
-      e.preventDefault();
-      if (confirm('UC-03 Sign Out: End authenticated session and redirect to /login?')) {
-        window.location.href = 'login.html';
-      }
-    });
+
+
   </script>
 </body>
 </html>

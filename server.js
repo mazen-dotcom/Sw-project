@@ -1,10 +1,23 @@
 
 const http = require("http");
 const userRoutes = require("./routes/userRoutes");
+const goalRoutes = require("./routes/goalRoute");
+const sendResponse = require("./utils/sendResponse");
 
 const server = http.createServer(async (req, res) => {
     try {
         await userRoutes(req, res);
+
+        if (!res.writableEnded) {
+            const handled = await goalRoutes(req, res);
+
+            if (!handled && !res.writableEnded) {
+                sendResponse(res, 404, {
+                    success: false,
+                    message: "Route not found"
+                });
+            }
+        }
     } catch (error) {
         console.error(error);
 

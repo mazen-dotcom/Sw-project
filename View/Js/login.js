@@ -28,7 +28,7 @@ function triggerFlow(type) {
     } else if (type === 'valid') {
         emailInput.value = 'hassan.mourad@university.edu';
         passwordInput.value = 'SecurePass#2026';
-        window.location.href = 'global_app_shell.html';
+        window.location.href = 'header.html';
     }
 }
 // login part

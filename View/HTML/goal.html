@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Goals — Personal Assistant</title>
+    <link rel="stylesheet" href="/CSS/goal.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-content goals-page" id="pageContent">
+        <section class="goals-heading">
+            <div>
+                <span class="goals-eyebrow">PERSONAL GOALS</span>
+                <h2>Track what matters to you</h2>
+                <p>Create goals, update your progress, and stay focused on your deadlines.</p>
+            </div>
+            <button type="button" class="goal-btn goal-btn-primary" id="addGoalBtn">
+                <span aria-hidden="true">+</span> Add Goal
+            </button>
+        </section>
+
+        <div class="goal-alert" id="goalAlert" role="status" hidden></div>
+
+        <section class="goal-summary" aria-label="Goal progress summary">
+            <article class="summary-card">
+                <span class="summary-label">Total Goals</span>
+                <strong class="summary-value" id="totalGoals">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Completed</span>
+                <strong class="summary-value summary-success" id="completedGoals">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Average Progress</span>
+                <strong class="summary-value" id="averageProgress">0%</strong>
+            </article>
+        </section>
+
+        <section class="goals-overview" aria-labelledby="goalsOverviewTitle">
+            <div class="goals-overview-heading">
+                <h3 id="goalsOverviewTitle">Goals Overview</h3>
+                <span id="goalCount">0 goals</span>
+            </div>
+
+            <p class="goals-loading" id="goalsLoading">Loading your goals...</p>
+            <div class="goals-grid" id="goalsGrid"></div>
+
+            <div class="goals-empty" id="goalsEmpty" hidden>
+                <div class="goals-empty-icon" aria-hidden="true">◎</div>
+                <h4>No goals yet</h4>
+                <p>Create your first goal to start tracking your progress.</p>
+                <button type="button" class="goal-btn goal-btn-primary" id="emptyAddGoalBtn">
+                    Create Goal
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="goal-dialog" id="goalDialog" aria-labelledby="goalDialogTitle">
+        <form id="goalForm">
+            <div class="dialog-heading">
+                <div>
+                    <span class="goals-eyebrow">GOAL DETAILS</span>
+                    <h3 id="goalDialogTitle">Create Goal</h3>
+                </div>
+                <button type="button" class="dialog-close" data-close="goalDialog" aria-label="Close">×</button>
+            </div>
+
+            <input type="hidden" id="goalId">
+            <div class="goal-form-error" id="goalFormError" role="alert" hidden></div>
+
+            <div class="goal-field">
+                <label for="goalTitle">Title <span>*</span></label>
+                <input
+                    type="text"
+                    id="goalTitle"
+                    maxlength="200"
+                    placeholder="e.g. Complete my degree project"
+                    required
+                >
+            </div>
+
+            <div class="goal-form-row">
+                <div class="goal-field">
+                    <label for="goalTargetValue">Target Value <span>*</span></label>
+                    <input
+                        type="number"
+                        id="goalTargetValue"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="100.00"
+                        required
+                    >
+                </div>
+                <div class="goal-field">
+                    <label for="goalProgressValue">Current Progress</label>
+                    <input
+                        type="number"
+                        id="goalProgressValue"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                    >
+                </div>
+            </div>
+
+            <div class="goal-field">
+                <label for="goalTargetDate">Target Date <span>*</span></label>
+                <input type="date" id="goalTargetDate" required>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" class="goal-btn goal-btn-secondary" data-close="goalDialog">Cancel</button>
+                <button type="submit" class="goal-btn goal-btn-primary" id="saveGoalBtn">Save Goal</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="goal-dialog goal-delete-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle">
+        <div class="dialog-heading">
+            <div>
+                <span class="goals-eyebrow">CONFIRM DELETE</span>
+                <h3 id="deleteDialogTitle">Delete this goal?</h3>
+            </div>
+            <button type="button" class="dialog-close" data-close="deleteDialog" aria-label="Close">×</button>
+        </div>
+        <p class="delete-message">
+            <strong id="deleteGoalTitle"></strong> will be permanently removed. This action cannot be undone.
+        </p>
+        <div class="goal-form-error" id="deleteGoalError" role="alert" hidden></div>
+        <div class="dialog-actions">
+            <button type="button" class="goal-btn goal-btn-secondary" data-close="deleteDialog">Cancel</button>
+            <button type="button" class="goal-btn goal-btn-danger" id="confirmDeleteBtn">Delete Goal</button>
+        </div>
+    </dialog>
+
+    <script src="/Js/header.js"></script>
+    <script src="/Js/goal.js"></script>
+</body>
+</html>

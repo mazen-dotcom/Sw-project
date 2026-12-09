@@ -29,7 +29,7 @@ async function loginlogic(req,res) {
         } else if (response) {
             const userid = await getuserid(body.email);
             return sendresponse(res, 200, {
-                "userid": userid,
+                "userid": userid.UserId,
             });
 
         }

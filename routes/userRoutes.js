@@ -1,5 +1,4 @@
 const userController = require("../controllers/userController");
-const sendResponse = require("../utils/sendResponse");
 const fs = require("fs");
 const path = require("path");
 
@@ -49,10 +48,18 @@ async function UserRoutes(req,res){
         res.writeHead(200, { "Content-Type": "text/html" });
         return res.end(html);
     }
-    // undefined
-    sendResponse(res, 404, {
-        success: false,
-        message: "Route not found"
-    });
+
+
+
+
+    if(req.method === "GET" && pathname === "/HTML/header.html"){
+        const filePath = path.join(__dirname, "../View/HTML/header.html");
+        const html = fs.readFileSync(filePath);
+        res.writeHead(200, { "Content-Type": "text/html" });
+        return res.end(html);
+    }
+
+
+    return false;
 }
 module.exports = UserRoutes;

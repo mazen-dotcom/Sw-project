@@ -617,7 +617,7 @@
             <rect x="3" y="16" width="7" height="5" rx="1"></rect>
           </svg>
           <span>Dashboard</span>
-          <span class="nav-route-tag">UC-35</span>
+          <span class="nav-route-tag"></span>
         </a>
       </li>
 
@@ -630,7 +630,7 @@
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
           <span>Appointments</span>
-          <span class="nav-route-tag">UC-08</span>
+          <span class="nav-route-tag"></span>
         </a>
       </li>
 
@@ -641,19 +641,19 @@
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
           </svg>
           <span>Tasks</span>
-          <span class="nav-route-tag">UC-11</span>
+          <span class="nav-route-tag"></span>
         </a>
       </li>
 
       <li>
-        <a href="#/goals" class="nav-link" data-title="Personal Goals" data-route="/goals">
+        <a href="/goal" class="nav-link" data-title="Personal Goals" data-route="/goals">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <circle cx="12" cy="12" r="6"></circle>
             <circle cx="12" cy="12" r="2"></circle>
           </svg>
           <span>Goals</span>
-          <span class="nav-route-tag">UC-17</span>
+          <span class="nav-route-tag"></span>
         </a>
       </li>
 
@@ -663,7 +663,7 @@
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
           </svg>
           <span>Events</span>
-          <span class="nav-route-tag">UC-21</span>
+          <span class="nav-route-tag"></span>
         </a>
       </li>
 
@@ -674,7 +674,7 @@
             <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
           </svg>
           <span>Budgets &amp; Expenses</span>
-          <span class="nav-route-tag">UC-26</span>
+          <span class="nav-route-tag"></span>
         </a>
       </li>
 
@@ -686,7 +686,7 @@
             <line x1="6" y1="20" x2="6" y2="14"></line>
           </svg>
           <span>Summaries</span>
-          <span class="nav-route-tag">UC-36</span>
+          <span class="nav-route-tag"></span>
         </a>
       </li>
 
@@ -697,7 +697,7 @@
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
           <span>Profile</span>
-          <span class="nav-route-tag">UC-04</span>
+          <span class="nav-route-tag"></span>
         </a>
       </li>
     </ul>
@@ -756,7 +756,7 @@
                 <p class="notif-message">
                   <strong>Food &amp; Dining (Monthly)</strong> spending ($540.00) has exceeded your allocated budget of $500.00.
                 </p>
-                <span class="notif-uc-ref">Triggered by BudgetAlertService &bull; UC-34 / FR-15</span>
+                <span class="notif-uc-ref">Triggered by BudgetAlertService &bull; </span>
               </li>
 
               <!-- 2. BUDGET_THRESHOLD (UC-34) -->
@@ -768,7 +768,7 @@
                 <p class="notif-message">
                   <strong>Transport (Monthly)</strong> spending reached 85% ($170.00 / $200.00), crossing your configured threshold.
                 </p>
-                <span class="notif-uc-ref">Triggered by BudgetAlertService &bull; UC-34 / FR-15</span>
+                <span class="notif-uc-ref">Triggered by BudgetAlertService &bull; </span>
               </li>
 
               <!-- 3. CONFLICT_ALERT (UC-16) -->
@@ -780,7 +780,7 @@
                 <p class="notif-message">
                   Task <strong>"Submit Software Engineering Phase 2"</strong> overlaps with Appointment <strong>"Advisor Meeting (10:00–11:00)"</strong>.
                 </p>
-                <span class="notif-uc-ref">Triggered by SchedulingService &bull; UC-15, UC-16 / FR-07</span>
+                <span class="notif-uc-ref">Triggered by SchedulingService &bull; </span>
               </li>
 
               <!-- 4. EVENT_REMINDER (UC-25) -->
@@ -792,7 +792,7 @@
                 <p class="notif-message">
                   Upcoming Event: <strong>"Project Team Demo Presentation"</strong> starts in 30 minutes (09:00 AM).
                 </p>
-                <span class="notif-uc-ref">Configured Lead Time: PT30M &bull; UC-24, UC-25 / FR-10</span>
+                <span class="notif-uc-ref">Configured Lead Time: PT30M &bull; </span>
               </li>
             </ul>
           </div>
@@ -822,15 +822,7 @@
       </div>
     </header>
 
-    <!-- Main View Outlet Placeholder -->
-    <main class="page-content">
-      <div class="shell-preview-card">
-        <h2 id="outletHeading">Active Module View: Personal Dashboard (/dashboard)</h2>
-        <p>
-          This is the <strong>Global App Shell</strong> shared across protected pages 3–10. Click any module in the left sidebar to test the active navigation highlight (<strong>NFR-06</strong>), click the <strong>Notification Bell</strong> in the top-right header to toggle the alerts drawer (<strong>UC-16, UC-25, UC-34</strong>), or click <strong>Sign Out</strong> to trigger <code>AuthController.signOut()</code> and redirect to <code>/login</code> (<strong>UC-03</strong>).
-        </p>
-      </div>
-    </main>
+
   </div>
 
   <script>

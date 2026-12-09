@@ -5,7 +5,7 @@ async  function login(email, password) {
       const [user]= await db.execute(
           `SELECT * FROM Users WHERE Users.Email=?` ,
          [email] );
-      if(user.length === 0){
+      if(user.length <= 0){
           return false
       }
       const result = await comparePassword(password,user[0].PasswordHash);
@@ -25,12 +25,12 @@ async  function login(email, password) {
       return result.affectedRows > 0;
   }
   // check if the email is exist in the database or not
-  async function ifUserexist(email,password) {
-      const [result]=await db.execute(`SELECT UserId FROM Users WHERE Users.UserId=?`,[userid]);
+  async function ifUserexist(email) {
+      const [result]=await db.execute(`SELECT Email FROM Users WHERE Email=?`,[email]);
       if (result.length === 0) {
           return false;
       }
-      return result[0];
+      return result.length >0;
   }
   async function getuserid(email) {
       const [user]= await db.execute(`SELECT Users.UserId FROM Users WHERE Users.Email=?`,[email]);

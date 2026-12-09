@@ -1,5 +1,3 @@
-import {login} from "../../models/userModel";
-
 const loginForm = document.getElementById('loginForm');
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
@@ -53,12 +51,13 @@ loginForm.addEventListener('submit', async (e) => {
             password: passwordInput.value.trim(),
         })
     });
-    const data = response.json();
-    if(!data.success) {
-        alert(data.message);
-    }
+    const data = await response.json();
+
     if (data.userid) {
+        document.cookie = `userId=${data.userid}; Path=/; Max-Age=3600; SameSite=Lax`;
         window.location.href = 'put the dashboard route';
+    } if(data.success === false){
+        alertInvalid.classList.add('show');
     }
 
 });

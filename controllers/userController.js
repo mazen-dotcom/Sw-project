@@ -2,7 +2,7 @@ const  readbody =require("../utils/readBody");
 const usermodel= require("../models/userModel");
 const sendresponse =require("../utils/sendResponse");
 const {ifUserexist, getuserid, createUser,login} = require("../models/userModel");
-const {randomuuid}=require("crypto");
+const { randomUUID } = require("crypto");
 //login part
 async function loginlogic(req,res) {
     const body = await readbody(req);
@@ -27,7 +27,7 @@ async function loginlogic(req,res) {
                 message: "Invalid email or password"
             });
         } else if (response) {
-            const userid = getuserid(body.email);
+            const userid = await getuserid(body.email);
             return sendresponse(res, 200, {
                 "userid": userid,
             });
@@ -54,7 +54,7 @@ async function register(req,res) {
         })
 
     }else {
-        const userid=randomuuid();
+        const userid=randomUUID();
         const result= await createUser(userid,body.username,body.email,body.password);
         if(!result){
             return sendresponse(res, 500, {

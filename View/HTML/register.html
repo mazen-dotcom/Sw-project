@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Register Account (/register) — Personal Assistant</title>
+  <title>Register Account  — Personal Assistant</title>
   <link rel="stylesheet" href="../CSS/register.css">
 </head>
 <body>
@@ -20,15 +20,15 @@
 
     <div class="header-center">
       <span class="current-page-title">Register Account</span>
-      <span class="current-route-badge">/register</span>
+
     </div>
 
     <div class="header-right">
       <span class="session-pill-visitor">
-        <span class="session-dot-visitor"></span>
-        Actor: Visitor
+
+
       </span>
-      <a href="login.html" class="header-switch-btn">Sign In &rarr;</a>
+      <a href="http://localhost:3001/login" class="header-switch-btn">Sign In &rarr;</a>
     </div>
   </header>
 
@@ -39,32 +39,16 @@
       <!-- Left Dark Branding Panel (Matches Sidebar #0f172a) -->
       <div class="auth-side-panel">
         <div>
-          <span class="side-panel-badge">UC-01 &bull; FR-01 &bull; NFR-05</span>
+
           <h2 class="side-panel-title">Create Your Personal Assistant Account</h2>
           <p class="side-panel-desc">
             Register once to organize your appointments, tasks, personal goals, social events, and monthly budgets in one secure place.
           </p>
 
-          <ul class="feature-checklist">
-            <li>
-              <span class="feature-check-icon">&#10003;</span>
-              <span><strong>Hashed Passwords (NFR-05):</strong> Passwords are encrypted into <code>passwordHash</code> and never stored in plain text.</span>
-            </li>
-            <li>
-              <span class="feature-check-icon">&#10003;</span>
-              <span><strong>Unique Account Check:</strong> Verified via <code>UserRepository.existsByEmail(email)</code>.</span>
-            </li>
-            <li>
-              <span class="feature-check-icon">&#10003;</span>
-              <span><strong>Private User Workspace:</strong> Every created record is bound to your unique <code>userId</code>.</span>
-            </li>
-          </ul>
+
         </div>
 
-        <div class="side-panel-footer">
-          Controller: AuthController.register(accountInfo)<br />
-          Entity: User (userId, name, email, passwordHash)
-        </div>
+
       </div>
 
       <!-- Right Registration Form Panel -->
@@ -97,7 +81,7 @@
             <line x1="9" y1="9" x2="15" y2="15"></line>
           </svg>
           <div>
-            <strong>Email Already Registered (UC-01 A2):</strong>
+            <strong>Email Already Registered :</strong>
           </div>
         </div>
 
@@ -198,9 +182,7 @@
               </div>
             </div>
           </div>
-          <p class="field-hint" style="margin-top: -8px; margin-bottom: 14px;">
-            Stored securely via cryptographic hashing (NFR-05).
-          </p>
+
 
           <!-- Submit Button -->
           <button type="submit" class="btn-primary">
@@ -216,18 +198,11 @@
 
         <!-- Link to Sign In Page -->
         <div class="auth-footer-link">
-          Already have an account? <a href="login.html">Sign In (/login)</a>
+          Already have an account? <a href="http://localhost:3001/login">Sign In </a>
         </div>
 
         <!-- Quick Preview Triggers for SRS Flows -->
-        <div class="srs-test-bar">
-          <span class="srs-test-label">Preview SRS Flows:</span>
-          <div class="srs-test-btns">
-            <button type="button" class="srs-mini-btn" onclick="triggerFlow('invalid')">UC-01 A1 (Invalid/Missing)</button>
-            <button type="button" class="srs-mini-btn" onclick="triggerFlow('duplicate')">UC-01 A2 (Duplicate Email)</button>
-            <button type="button" class="srs-mini-btn" onclick="triggerFlow('success')">UC-01 Success</button>
-          </div>
-        </div>
+
       </div>
 
     </div>

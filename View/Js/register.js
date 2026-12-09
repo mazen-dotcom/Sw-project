@@ -69,17 +69,25 @@ registerForm.addEventListener('submit',async (e) => {
             password: passwordInput.value.trim(),
         })
     });
-    const data = response.json();
-    if(!data.success) {
-        if (data.message==="wrong on data format") {
+    const data = await response.json();
+    if (!data.success) {
+
+        if (data.message === "wrong on data format") {
             changemesage.innerHTML = data.message;
-            alertValidation.classList.add('show');
-        } if(data.message==="Email already exists") {
-            alertDuplicate.classList.add('show');
-        }if(data.message==="error creating user") {
+            alertValidation.classList.add("show");
+
+        } else if (data.message === "Email already exists") {
+            alertDuplicate.classList.add("show");
+
+        } else if (data.message === "error creating user") {
             changemesage.innerHTML = data.message;
-            alertValidation.classList.add('show');
+            alertValidation.classList.add("show");
         }
     }
-    // alertSuccess.classList.add('show');
+     if(data.userid) {
+         alertSuccess.classList.add('show');
+         document.cookie = `userId=${data.userid}; Path=/; Max-Age=3600; SameSite=Lax`;
+         window.location.href = `http://localhost:3001/dashboard`;
+
+     }
 });

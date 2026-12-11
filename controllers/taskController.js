@@ -3,10 +3,6 @@ const { randomUUID } = require("crypto");
 
 const Task = require("../models/taskModel");
 
-const {
-    checkTaskConflict
-} = require("../services/schedulingService");
-
 const { sendJSON } = require("../helpers");
 
 
@@ -80,7 +76,7 @@ async function createTask(req, res, userId, details) {
         });
     }
 
-    const conflicts = await checkTaskConflict(
+    const conflicts = await Task.checkTaskConflict(
         userId,
         new Date(details.DueDate)
     );
@@ -137,7 +133,7 @@ async function updateTask(req, res, userId, id, details) {
         });
     }
 
-    const conflicts = await checkTaskConflict(
+    const conflicts = await Task.checkTaskConflict(
         userId,
         new Date(details.DueDate),
         id

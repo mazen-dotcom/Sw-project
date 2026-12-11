@@ -6,7 +6,7 @@ const pool = mysql.createPool({
     user: "root",
     password: "",
     database: "sw-project",
-    port: 3305,
+    port: 3005,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0

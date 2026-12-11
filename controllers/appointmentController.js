@@ -3,10 +3,6 @@ const { randomUUID } = require("crypto");
 
 const Appointment = require("../models/appointmentModel");
 
-const {
-    checkAppointmentConflict
-} = require("../services/schedulingService");
-
 const { sendJSON } = require("../helpers");
 
 
@@ -92,7 +88,7 @@ async function addAppointment(req, res, userId, details) {
     const endTime = new Date(details.EndTime);
 
     // Check for scheduling conflicts
-    const conflicts = await checkAppointmentConflict(
+    const conflicts = await Appointment.checkAppointmentConflict(
         userId,
         startTime,
         endTime
@@ -150,7 +146,7 @@ async function updateAppointment(req, res, userId, id, details) {
         });
     }
 
-    const conflicts = await checkAppointmentConflict(
+    const conflicts = await Appointment.checkAppointmentConflict(
         userId,
         new Date(details.StartTime),
         new Date(details.EndTime),

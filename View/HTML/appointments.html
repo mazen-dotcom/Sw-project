@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Appointments Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="page-header">
+
+            <div>
+                <h1>Appointments</h1>
+                <p>Manage your upcoming appointments</p>
+            </div>
+
+            <div class="nav-links">
+                <a href="/appointments.html" class="active">Appointments</a>
+                <a href="/tasks.html">Tasks</a>
+            </div>
+
+        </header>
+
+
+        <section class="toolbar">
+
+            <h2>My Appointments</h2>
+
+            <button id="addAppointmentBtn" class="primary-btn">
+                + Add Appointment
+            </button>
+
+        </section>
+
+
+        <div id="appointmentsList" class="table-container">
+
+            <p>Loading appointments...</p>
+
+        </div>
+
+    </main>
+
+
+    <!-- Add / Edit Modal -->
+
+    <div id="appointmentModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2 id="formTitle">Add Appointment</h2>
+
+            <form id="appointmentForm">
+
+                <label>Title</label>
+
+                <input
+                    type="text"
+                    id="appointmentTitle"
+                    maxlength="200"
+                    required
+                >
+
+                <label>Start Time</label>
+
+                <input
+                    type="datetime-local"
+                    id="startTime"
+                    required
+                >
+
+                <label>End Time</label>
+
+                <input
+                    type="datetime-local"
+                    id="endTime"
+                    required
+                >
+
+                <label>Location</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    maxlength="300"
+                    required
+                >
+
+                <div class="form-actions">
+
+                    <button type="submit" class="primary-btn">
+                        Save Appointment
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelAppointmentBtn"
+                        class="secondary-btn"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Conflict Modal -->
+
+    <div id="conflictModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>Scheduling Conflict!</h2>
+
+            <p>
+                This appointment overlaps with other commitments.
+                Do you still want to save it?
+            </p>
+
+            <div id="conflictList"></div>
+
+            <div class="form-actions">
+
+                <button id="continueSaveBtn" class="warning-btn">
+                    Continue & Save Anyway
+                </button>
+
+                <button id="cancelConflictBtn" class="secondary-btn">
+                    Cancel / Edit Time
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Delete Modal -->
+
+    <div id="deleteModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>Delete Appointment?</h2>
+
+            <p>Are you sure you want to delete this appointment?</p>
+
+            <div class="form-actions">
+
+                <button id="confirmDeleteBtn" class="danger-btn">
+                    Yes, Delete
+                </button>
+
+                <button id="cancelDeleteBtn" class="secondary-btn">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/appointments.js"></script>
+
+</body>
+
+</html>

@@ -1,28 +1,96 @@
+
 const db = require("../database/db");
 
-const APPOINTMENT_SELECT = `
-    SELECT
-        AppointmentId AS appointmentId,
-        Title AS title,
-        DATE_FORMAT(StartTime, '%Y-%m-%dT%H:%i:%s') AS startTime,
-        DATE_FORMAT(EndTime, '%Y-%m-%dT%H:%i:%s') AS endTime,
-        Location AS location
-    FROM Appointments
-`;
+async function findUpcoming(userId) {
 
-async function findUpcoming(userId, limit = 10) {
-    const safeLimit = Math.max(1, Math.min(50, Number(limit) || 10));
     const [rows] = await db.execute(
-        `${APPOINTMENT_SELECT}
-         WHERE UserId = ? AND EndTime >= NOW()
-         ORDER BY StartTime ASC, Title ASC
-         LIMIT ${safeLimit}`,
+        `SELECT * FROM Appointments
+         WHERE UserId = ?
+         ORDER BY StartTime ASC`,
         [userId]
     );
 
     return rows;
 }
 
+
+async function findById(id, userId) {
+
+    const [rows] = await db.execute(
+        `SELECT * FROM Appointments
+         WHERE AppointmentId = ? AND UserId = ?`,
+        [id, userId]
+    );
+
+    return rows[0] || null;
+}
+
+
+async function save(appointment) {
+
+    const {
+        AppointmentId,
+        UserId,
+        Title,
+        StartTime,
+        EndTime,
+        Location
+    } = appointment;
+
+    await db.execute(
+        `INSERT INTO Appointments
+        (AppointmentId, UserId, Title, StartTime, EndTime, Location)
+        VALUES (?, ?, ?, ?, ?, ?)`,
+        [
+            AppointmentId,
+            UserId,
+            Title,
+            StartTime,
+            EndTime,
+            Location
+        ]
+    );
+
+    return appointment;
+}
+
+
+async function update(id, userId, details) {
+
+    const [result] = await db.execute(
+        `UPDATE Appointments
+         SET Title = ?, StartTime = ?, EndTime = ?, Location = ?
+         WHERE AppointmentId = ? AND UserId = ?`,
+        [
+            details.Title,
+            details.StartTime,
+            details.EndTime,
+            details.Location,
+            id,
+            userId
+        ]
+    );
+
+    return result.affectedRows > 0;
+}
+
+
+async function deleteById(id, userId) {
+
+    const [result] = await db.execute(
+        `DELETE FROM Appointments
+         WHERE AppointmentId = ? AND UserId = ?`,
+        [id, userId]
+    );
+
+    return result.affectedRows > 0;
+}
+
+
 module.exports = {
-    findUpcoming
+    findUpcoming,
+    findById,
+    save,
+    update,
+    deleteById
 };

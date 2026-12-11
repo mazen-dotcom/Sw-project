@@ -9,5 +9,8 @@
   "dependencies": {
     "bcrypt": "^6.0.0",
     "mysql2": "^3.26.1"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
   }
 }

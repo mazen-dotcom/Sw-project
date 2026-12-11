@@ -3,10 +3,57 @@ const { randomUUID } = require("crypto");
 
 const Appointment = require("../models/appointmentModel");
 
-const { sendJSON } = require("../helpers");
+const { sendJSON, readBody } = require("../helpers");
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function getUserId(req) {
+
+    const cookies = req.headers.cookie || "";
+
+    for (const cookie of cookies.split(";")) {
+        const separatorIndex = cookie.indexOf("=");
+
+        if (separatorIndex === -1) {
+            continue;
+        }
+
+        const name = cookie.slice(0, separatorIndex).trim();
+
+        if (name !== "userId") {
+            continue;
+        }
+
+        try {
+            const value = decodeURIComponent(cookie.slice(separatorIndex + 1).trim());
+            return UUID_PATTERN.test(value) ? value : null;
+        } catch {
+            return null;
+        }
+    }
+
+    return null;
+}
+
+function requireUser(req, res) {
+
+    const userId = getUserId(req);
+
+    if (!userId) {
+        sendJSON(res, 401, {
+            success: false,
+            message: "Authentication required"
+        });
+        return null;
+    }
+
+    return userId;
+}
 
 
 function validDetails(details) {
+
+    details = details && typeof details === "object" ? details : {};
 
     if (
         !details.Title ||
@@ -61,7 +108,13 @@ function validDetails(details) {
 
 
 // Get all appointments
-async function getAppointments(req, res, userId) {
+async function getAppointments(req, res) {
+
+    const userId = requireUser(req, res);
+
+    if (!userId) {
+        return;
+    }
 
     const appointments = await Appointment.findUpcoming(userId);
 
@@ -73,7 +126,15 @@ async function getAppointments(req, res, userId) {
 
 
 // Add new appointment
-async function addAppointment(req, res, userId, details) {
+async function createAppointment(req, res) {
+
+    const userId = requireUser(req, res);
+
+    if (!userId) {
+        return;
+    }
+
+    const details = await readBody(req);
 
     const error = validDetails(details);
 
@@ -126,7 +187,13 @@ async function addAppointment(req, res, userId, details) {
 
 
 // Update existing appointment
-async function updateAppointment(req, res, userId, id, details) {
+async function updateAppointment(req, res, id) {
+
+    const userId = requireUser(req, res);
+
+    if (!userId) {
+        return;
+    }
 
     const existing = await Appointment.findById(id, userId);
 
@@ -136,6 +203,8 @@ async function updateAppointment(req, res, userId, id, details) {
             message: "Appointment not found"
         });
     }
+
+    const details = await readBody(req);
 
     const error = validDetails(details);
 
@@ -164,19 +233,12 @@ async function updateAppointment(req, res, userId, id, details) {
 
     }
 
-    const updated = await Appointment.update(id, userId, {
+    await Appointment.update(id, userId, {
         Title: details.Title.trim(),
         StartTime: details.StartTime,
         EndTime: details.EndTime,
         Location: details.Location.trim()
     });
-
-    if (!updated) {
-        return sendJSON(res, 404, {
-            success: false,
-            message: "Appointment not found"
-        });
-    }
 
     sendJSON(res, 200, {
         success: true,
@@ -186,7 +248,13 @@ async function updateAppointment(req, res, userId, id, details) {
 
 
 // Delete appointment
-async function deleteAppointment(req, res, userId, id) {
+async function deleteAppointment(req, res, id) {
+
+    const userId = requireUser(req, res);
+
+    if (!userId) {
+        return;
+    }
 
     const deleted = await Appointment.deleteById(id, userId);
 
@@ -206,7 +274,8 @@ async function deleteAppointment(req, res, userId, id) {
 
 module.exports = {
     getAppointments,
-    addAppointment,
+    createAppointment,
+    addAppointment: createAppointment,
     updateAppointment,
     deleteAppointment
 };

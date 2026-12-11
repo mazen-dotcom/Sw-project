@@ -3,15 +3,62 @@ const { randomUUID } = require("crypto");
 
 const Task = require("../models/taskModel");
 
-const { sendJSON } = require("../helpers");
+const { sendJSON, readBody } = require("../helpers");
 
 
 const validPriorities = ["Low", "Medium", "High"];
 
 const validStatuses = ["TODO", "IN_PROGRESS", "DONE"];
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function getUserId(req) {
+
+    const cookies = req.headers.cookie || "";
+
+    for (const cookie of cookies.split(";")) {
+        const separatorIndex = cookie.indexOf("=");
+
+        if (separatorIndex === -1) {
+            continue;
+        }
+
+        const name = cookie.slice(0, separatorIndex).trim();
+
+        if (name !== "userId") {
+            continue;
+        }
+
+        try {
+            const value = decodeURIComponent(cookie.slice(separatorIndex + 1).trim());
+            return UUID_PATTERN.test(value) ? value : null;
+        } catch {
+            return null;
+        }
+    }
+
+    return null;
+}
+
+function requireUser(req, res) {
+
+    const userId = getUserId(req);
+
+    if (!userId) {
+        sendJSON(res, 401, {
+            success: false,
+            message: "Authentication required"
+        });
+        return null;
+    }
+
+    return userId;
+}
+
 
 function validateTask(details) {
+
+    details = details && typeof details === "object" ? details : {};
 
     if (
         !details.Title ||
@@ -52,7 +99,13 @@ function validateTask(details) {
 
 
 // Get all tasks
-async function getTasks(req, res, userId) {
+async function getTasks(req, res) {
+
+    const userId = requireUser(req, res);
+
+    if (!userId) {
+        return;
+    }
 
     const tasks = await Task.findAll(userId);
 
@@ -65,7 +118,15 @@ async function getTasks(req, res, userId) {
 
 
 // Create task
-async function createTask(req, res, userId, details) {
+async function createTask(req, res) {
+
+    const userId = requireUser(req, res);
+
+    if (!userId) {
+        return;
+    }
+
+    const details = await readBody(req);
 
     const error = validateTask(details);
 
@@ -113,7 +174,13 @@ async function createTask(req, res, userId, details) {
 
 
 // Update task
-async function updateTask(req, res, userId, id, details) {
+async function updateTask(req, res, id) {
+
+    const userId = requireUser(req, res);
+
+    if (!userId) {
+        return;
+    }
 
     const existing = await Task.findById(id, userId);
 
@@ -123,6 +190,8 @@ async function updateTask(req, res, userId, id, details) {
             message: "Task not found"
         });
     }
+
+    const details = await readBody(req);
 
     const error = validateTask(details);
 
@@ -173,7 +242,13 @@ async function updateTask(req, res, userId, id, details) {
 
 
 // Change task status
-async function changeTaskStatus(req, res, userId, id, details) {
+async function changeTaskStatus(req, res, id) {
+
+    const userId = requireUser(req, res);
+
+    if (!userId) {
+        return;
+    }
 
     const task = await Task.findById(id, userId);
 
@@ -184,7 +259,9 @@ async function changeTaskStatus(req, res, userId, id, details) {
         });
     }
 
-    if (!validStatuses.includes(details.Status)) {
+    const details = await readBody(req);
+
+    if (!details || !validStatuses.includes(details.Status)) {
 
         return sendJSON(res, 400, {
             success: false,
@@ -204,7 +281,13 @@ async function changeTaskStatus(req, res, userId, id, details) {
 
 
 // Delete task
-async function deleteTask(req, res, userId, id) {
+async function deleteTask(req, res, id) {
+
+    const userId = requireUser(req, res);
+
+    if (!userId) {
+        return;
+    }
 
     const deleted = await Task.deleteById(id, userId);
 

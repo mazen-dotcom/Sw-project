@@ -19,19 +19,31 @@ async function TaskRoutes(req, res, pathname) {
         const html = fs.readFileSync(filePath);
 
         res.writeHead(200, { "Content-Type": "text/html" });
-        res.end(html);
-        return true;
+
+        return res.end(html);
     }
 
     // Tasks API
     if (req.method === "GET" && routePath === "/api/tasks") {
-        await taskController.getTasks(req, res);
-        return true;
+        return  taskController.getTasks(req, res);
+
     }
 
     if (req.method === "POST" && routePath === "/api/tasks") {
-        await taskController.createTask(req, res);
-        return true;
+        return taskController.createTask(req, res);
+    }
+
+    const statusRoute = routePath.match(
+        /^\/api\/tasks\/([^/]+)\/status$/
+    );
+
+    if (statusRoute && req.method === "PATCH") {
+        return taskController.changeTaskStatus(
+            req,
+            res,
+            statusRoute[1]
+        );
+
     }
 
     const taskRoute = routePath.match(
@@ -39,21 +51,21 @@ async function TaskRoutes(req, res, pathname) {
     );
 
     if (taskRoute && req.method === "PUT") {
-        await taskController.updateTask(
+        return  taskController.updateTask(
             req,
             res,
             taskRoute[1]
         );
-        return true;
+
     }
 
     if (taskRoute && req.method === "DELETE") {
-        await taskController.deleteTask(
+        return  taskController.deleteTask(
             req,
             res,
             taskRoute[1]
         );
-        return true;
+
     }
 
     return false;

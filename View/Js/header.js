@@ -271,6 +271,7 @@ async function loadHeader() {
         }
 
         setupNotifications(headerContainer);
+        loadSignedInUser(headerContainer);
 
         return true;
     } catch (error) {
@@ -279,6 +280,52 @@ async function loadHeader() {
     }
 }
 
+function getInitials(name) {
+    const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+
+    if (parts.length === 0) {
+        return "PA";
+    }
+
+    if (parts.length === 1) {
+        return parts[0].slice(0, 2).toUpperCase();
+    }
+
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+async function loadSignedInUser(headerContainer) {
+    if (!headerContainer) {
+        return;
+    }
+
+    const nameEl = headerContainer.querySelector("#headerUserName");
+    const avatarEl = headerContainer.querySelector("#headerUserAvatar");
+
+    if (!nameEl || !avatarEl) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/profile");
+        const data = await response.json().catch(() => ({}));
+
+        if (response.status === 401) {
+            nameEl.textContent = "Signed Out";
+            avatarEl.textContent = "--";
+            return;
+        }
+
+        if (response.ok && data.success && data.profile) {
+            nameEl.textContent = data.profile.name || "User";
+            avatarEl.textContent = getInitials(data.profile.name);
+        }
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+window.refreshHeaderUser = () => loadSignedInUser(document.getElementById("header"));
 window.headerReady = loadHeader();
 
 

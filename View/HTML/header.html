@@ -630,7 +630,7 @@
 
     <ul class="sidebar-nav" id="sidebarNav">
       <li>
-        <a href="#/dashboard" class="nav-link active" aria-current="page" data-title="Personal Dashboard" data-route="/dashboard">
+        <a href="/dashboard" class="nav-link active" aria-current="page" data-title="Personal Dashboard" data-route="/dashboard">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="9" rx="1"></rect>
             <rect x="14" y="3" width="7" height="5" rx="1"></rect>
@@ -712,7 +712,7 @@
       </li>
 
       <li>
-        <a href="#/profile" class="nav-link" data-title="Profile &amp; Security" data-route="/profile">
+        <a href="/profile" class="nav-link" data-title="Profile &amp; Security" data-route="/profile">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
@@ -777,15 +777,15 @@
 
         <!-- Signed-in User Display (User.name) -->
         <div class="user-profile-chip" title="Signed-in User (FR-03 Data Isolation Active)">
-          <div class="user-avatar">HM</div>
+          <div class="user-avatar" id="headerUserAvatar">--</div>
           <div class="user-info">
-            <span class="user-name">Hassan Mourad</span>
+            <span class="user-name" id="headerUserName">Loading...</span>
             <span class="user-role">Authenticated User</span>
           </div>
         </div>
 
         <!-- Sign Out Button (UC-03 -> AuthController.signOut() -> /login) -->
-        <a href="http://localhost:3001/login" class="sign-out-btn" id="signOutBtn" title="End session and return to /login (UC-03)" onclick="document.cookie = 'userId=; Path=/; Max-Age=0; SameSite=Lax';">
+        <a href="/login" class="sign-out-btn" id="signOutBtn" title="End session and return to /login (UC-03)" onclick="document.cookie = 'userId=; Path=/; Max-Age=0; SameSite=Lax';">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
             <polyline points="16 17 21 12 16 7"></polyline>
@@ -799,46 +799,5 @@
 
 
   </div>
-
-  <script>
-    // Interactive active page switching (NFR-06)
-    const navLinks = document.querySelectorAll('#sidebarNav .nav-link');
-    const headerPageTitle = document.getElementById('headerPageTitle');
-    const headerRouteBadge = document.getElementById('headerRouteBadge');
-    const outletHeading = document.getElementById('outletHeading');
-    const signOutBtn = document.getElementById('signOutBtn');
-
-
-    navLinks.forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        navLinks.forEach((l) => {
-          l.classList.remove('active');
-          l.removeAttribute('aria-current');
-        });
-        link.classList.add('active');
-        link.setAttribute('aria-current', 'page');
-
-        const title = link.getAttribute('data-title');
-        const route = link.getAttribute('data-route');
-        headerPageTitle.textContent = title;
-        headerRouteBadge.textContent = route;
-        outletHeading.textContent = `Active Module View: ${title} (${route})`;
-      });
-    });
-
-    // Mark all notifications read
-    document.getElementById('clearUnreadBtn').addEventListener('click', () => {
-      document.querySelectorAll('.notification-item.unread').forEach((item) => {
-        item.classList.remove('unread');
-      });
-      const badge = document.getElementById('unreadCount');
-      badge.textContent = '0';
-      badge.style.backgroundColor = '#64748b';
-    });
-
-
-
-  </script>
 </body>
 </html>

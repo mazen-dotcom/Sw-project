@@ -1,6 +1,8 @@
 
 const http = require("http");
 const userRoutes = require("./routes/userRoutes");
+const dashboardRoutes = require("./routes/dashboardRoute");
+const profileRoutes = require("./routes/profileRoute");
 const goalRoutes = require("./routes/goalRoute");
 const notificationRoutes = require("./routes/notificationRoute");
 const sendResponse = require("./utils/sendResponse");
@@ -8,6 +10,14 @@ const sendResponse = require("./utils/sendResponse");
 const server = http.createServer(async (req, res) => {
     try {
         await userRoutes(req, res);
+
+        if (!res.writableEnded) {
+            await dashboardRoutes(req, res);
+        }
+
+        if (!res.writableEnded) {
+            await profileRoutes(req, res);
+        }
 
         if (!res.writableEnded) {
             await goalRoutes(req, res);

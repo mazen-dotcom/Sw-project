@@ -13,6 +13,11 @@ function readBody(req) {
         });
 
         req.on("end", () => {
+            if (body.trim() === "") {
+                resolve({});
+                return;
+            }
+
             try {
                 resolve(JSON.parse(body));
             } catch (error) {

@@ -58,7 +58,7 @@ registerForm.addEventListener('submit',async (e) => {
         alertValidation.classList.add('show');
         return;
     }
-    const response = await fetch('http://localhost:3001/api/register', {
+    const response = await fetch('/api/register', {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -87,7 +87,7 @@ registerForm.addEventListener('submit',async (e) => {
      if(data.userid) {
          alertSuccess.classList.add('show');
          document.cookie = `userId=${data.userid}; Path=/; Max-Age=3600; SameSite=Lax`;
-         window.location.href = `http://localhost:3001/dashboard`;
+         window.location.href = `/dashboard`;
 
      }
 });

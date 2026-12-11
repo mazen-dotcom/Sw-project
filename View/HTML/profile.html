@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile &amp; Security — Personal Assistant</title>
+    <link rel="stylesheet" href="/CSS/profile.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-content profile-page" id="pageContent">
+        <section class="profile-heading">
+            <div>
+                <span class="profile-eyebrow">ACCOUNT &amp; SECURITY</span>
+                <h2>Manage your personal profile</h2>
+                <p>Update your account details or change your password. Only you can view and edit your profile.</p>
+            </div>
+        </section>
+
+        <div class="profile-banner" id="profileBanner" role="status" hidden></div>
+
+        <p class="profile-loading" id="profileLoading">Loading your profile...</p>
+
+        <section class="profile-grid" aria-label="Profile and password management">
+            <!-- Profile Details Card (UC-04, UC-05) -->
+            <article class="profile-card">
+                <div class="profile-card-header">
+                    <h3>Profile Details</h3>
+                    <p>Keep your display name and email address up to date.</p>
+                </div>
+
+                <form id="profileForm" novalidate>
+                    <div class="profile-field">
+                        <label for="profileName">Full Name <span>*</span></label>
+                        <input
+                            type="text"
+                            id="profileName"
+                            name="name"
+                            maxlength="100"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <span class="field-error" id="profileNameError" hidden></span>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="profileEmail">Email Address <span>*</span></label>
+                        <input
+                            type="email"
+                            id="profileEmail"
+                            name="email"
+                            maxlength="256"
+                            placeholder="you@example.com"
+                            required
+                        >
+                        <span class="field-error" id="profileEmailError" hidden></span>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button type="submit" class="profile-btn profile-btn-primary" id="saveProfileBtn">
+                            Save Profile Changes
+                        </button>
+                    </div>
+                </form>
+            </article>
+
+            <!-- Change Password Card (UC-05) -->
+            <article class="profile-card">
+                <div class="profile-card-header">
+                    <h3>Change Password</h3>
+                    <p>Verify your current password before setting a new password (minimum 8 characters).</p>
+                </div>
+
+                <form id="passwordForm" novalidate>
+                    <div class="profile-field">
+                        <label for="currentPassword">Old / Current Password <span>*</span></label>
+                        <input
+                            type="password"
+                            id="currentPassword"
+                            name="currentPassword"
+                            placeholder="Enter current password"
+                            required
+                        >
+                        <span class="field-error" id="currentPasswordError" hidden></span>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="newPassword">New Password <span>*</span></label>
+                        <input
+                            type="password"
+                            id="newPassword"
+                            name="newPassword"
+                            placeholder="Minimum 8 characters"
+                            required
+                        >
+                        <span class="field-error" id="newPasswordError" hidden></span>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="confirmPassword">Confirm New Password <span>*</span></label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Re-enter new password"
+                            required
+                        >
+                        <span class="field-error" id="confirmPasswordError" hidden></span>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button type="submit" class="profile-btn profile-btn-primary" id="updatePasswordBtn">
+                            Update Password
+                        </button>
+                    </div>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <script src="/Js/header.js"></script>
+    <script src="/Js/profile.js"></script>
+</body>
+</html>

@@ -41,7 +41,7 @@ loginForm.addEventListener('submit', async (e) => {
         alertMissing.classList.add('show');
         return;
     }
-    const response = await fetch("http://localhost:3001/api/login", {
+    const response = await fetch("/api/login", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -55,7 +55,7 @@ loginForm.addEventListener('submit', async (e) => {
 
     if (data.userid) {
         document.cookie = `userId=${data.userid}; Path=/; Max-Age=3600; SameSite=Lax`;
-        window.location.href = 'put the dashboard route';
+        window.location.href = "/dashboard";
     } if(data.success === false){
         alertInvalid.classList.add('show');
     }

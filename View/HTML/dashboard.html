@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Dashboard — Personal Assistant</title>
+    <link rel="stylesheet" href="/CSS/dashboard.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-content dashboard-page" id="pageContent">
+        <section class="dashboard-heading">
+            <div>
+                <span class="dashboard-eyebrow">PERSONAL DASHBOARD</span>
+                <h2>Your activity overview</h2>
+                <p>Upcoming commitments, pending tasks, active goals, and current budget status in one place.</p>
+            </div>
+            <button type="button" class="dash-btn dash-btn-secondary" id="refreshDashboardBtn">
+                Refresh Overview
+            </button>
+        </section>
+
+        <div class="dashboard-alert" id="dashboardAlert" role="alert" hidden></div>
+
+        <section class="dashboard-kpis" aria-label="Overview counters">
+            <article class="kpi-card">
+                <span class="kpi-label">Upcoming Appointments</span>
+                <strong class="kpi-value" id="kpiAppointments">0</strong>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-label">Upcoming Events</span>
+                <strong class="kpi-value" id="kpiEvents">0</strong>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-label">Pending Tasks</span>
+                <strong class="kpi-value" id="kpiTasks">0</strong>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-label">Active Goals</span>
+                <strong class="kpi-value kpi-success" id="kpiGoals">0</strong>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-label">Monthly Expenses</span>
+                <strong class="kpi-value" id="kpiExpenses">0.00</strong>
+            </article>
+        </section>
+
+        <p class="dashboard-loading" id="dashboardLoading">Loading your personal dashboard...</p>
+
+        <section class="dashboard-grid" aria-label="Dashboard summary panels">
+            <!-- 1. Upcoming Appointments Panel -->
+            <article class="panel-card" id="appointmentsPanel">
+                <header class="panel-header">
+                    <div>
+                        <h3>Upcoming Appointments</h3>
+                        <span class="panel-subtitle">Next scheduled appointments</span>
+                    </div>
+                    <span class="panel-count" id="appointmentsCount">0</span>
+                </header>
+                <div class="panel-body" id="appointmentsBody"></div>
+            </article>
+
+            <!-- 2. Upcoming Events Panel -->
+            <article class="panel-card" id="eventsPanel">
+                <header class="panel-header">
+                    <div>
+                        <h3>Upcoming Events</h3>
+                        <span class="panel-subtitle">Personal &amp; social occasions</span>
+                    </div>
+                    <span class="panel-count" id="eventsCount">0</span>
+                </header>
+                <div class="panel-body" id="eventsBody"></div>
+            </article>
+
+            <!-- 3. Pending Tasks Panel -->
+            <article class="panel-card" id="tasksPanel">
+                <header class="panel-header">
+                    <div>
+                        <h3>Pending Tasks</h3>
+                        <span class="panel-subtitle">Incomplete TODO &amp; IN_PROGRESS items</span>
+                    </div>
+                    <span class="panel-count" id="tasksCount">0</span>
+                </header>
+                <div class="panel-body" id="tasksBody"></div>
+            </article>
+
+            <!-- 4. Active Goals Panel -->
+            <article class="panel-card" id="goalsPanel">
+                <header class="panel-header">
+                    <div>
+                        <h3>Active Goals</h3>
+                        <span class="panel-subtitle">Progress toward your targets</span>
+                    </div>
+                    <a href="/goal" class="panel-link">Manage Goals &rarr;</a>
+                </header>
+                <div class="panel-body" id="goalsBody"></div>
+            </article>
+
+            <!-- 5. Current Budget Status Panel -->
+            <article class="panel-card panel-card-wide" id="budgetsPanel">
+                <header class="panel-header">
+                    <div>
+                        <h3>Current Budget Status</h3>
+                        <span class="panel-subtitle">Allocated budgets, recorded spending, and remaining balance</span>
+                    </div>
+                    <span class="panel-count" id="budgetsCount">0</span>
+                </header>
+                <div class="panel-body" id="budgetsBody"></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="/Js/header.js"></script>
+    <script src="/Js/dashboard.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 const userController = require("../controllers/userController");
+const { getUserId } = require("../utils/auth");
 const fs = require("fs");
 const path = require("path");
 
@@ -9,6 +10,11 @@ async function UserRoutes(req,res){
     );
 
     const pathname = url.pathname;
+    if (req.method === "GET" && pathname === "/") {
+        const destination = getUserId(req) ? "/dashboard" : "/login";
+        res.writeHead(302, { Location: destination });
+        return res.end();
+    }
     // /login
     if(req.method == "POST" && pathname==='/api/login'){
         return userController.loginlogic(req,res);

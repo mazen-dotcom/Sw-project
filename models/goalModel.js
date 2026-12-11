@@ -45,6 +45,17 @@ async function findByUserId(userId) {
     return goals.map(mapGoal);
 }
 
+async function findActive(userId) {
+    const [goals] = await db.execute(
+        `${GOAL_SELECT}
+         WHERE UserId = ? AND ProgressValue < TargetValue
+         ORDER BY TargetDate ASC, Title ASC`,
+        [userId]
+    );
+
+    return goals.map(mapGoal);
+}
+
 async function findById(goalId, userId) {
     const [goals] = await db.execute(
         `${GOAL_SELECT}
@@ -103,6 +114,7 @@ async function deleteGoal(goalId, userId) {
 
 module.exports = {
     findByUserId,
+    findActive,
     findById,
     createGoal,
     updateGoal,

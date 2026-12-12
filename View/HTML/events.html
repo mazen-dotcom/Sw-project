@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events &amp; Reminders — Personal Assistant</title>
+    <link rel="stylesheet" href="/CSS/module.css">
+    <link rel="stylesheet" href="/CSS/event.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-content m-page" id="pageContent">
+        <section class="m-heading">
+            <div>
+                <span class="m-eyebrow">EVENTS &amp; REMINDERS</span>
+                <h2>Never miss an occasion</h2>
+                <p>Plan personal and social events and choose when you want to be reminded.</p>
+            </div>
+            <button type="button" class="m-btn m-btn-primary" id="addEventBtn">+ Add Event</button>
+        </section>
+
+        <div class="m-alert" id="eventAlert" role="status" hidden></div>
+
+        <section class="m-panel" aria-labelledby="eventsTitle">
+            <div class="m-panel-heading">
+                <div>
+                    <h3 id="eventsTitle">Your Events</h3>
+                    <span id="eventCount">0 events</span>
+                </div>
+                <div class="ev-filter" id="eventFilter" role="group" aria-label="Filter events">
+                    <button type="button" data-filter="upcoming" class="active">Upcoming</button>
+                    <button type="button" data-filter="past">Past</button>
+                    <button type="button" data-filter="all">All</button>
+                </div>
+            </div>
+
+            <p class="m-loading" id="eventsLoading">Loading your events...</p>
+            <div class="ev-grid" id="eventsGrid"></div>
+
+            <div class="m-empty" id="eventsEmpty" hidden>
+                <h4 id="eventsEmptyTitle">No events yet</h4>
+                <p>Add your first event and turn on a reminder so you don't forget it.</p>
+                <button type="button" class="m-btn m-btn-primary" id="emptyAddEventBtn">Create Event</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Create / Edit Event -->
+    <dialog class="m-dialog" id="eventDialog" aria-labelledby="eventDialogTitle">
+        <form id="eventForm">
+            <div class="m-dialog-heading">
+                <div>
+                    <span class="m-eyebrow">EVENT DETAILS</span>
+                    <h3 id="eventDialogTitle">Create Event</h3>
+                </div>
+                <button type="button" class="m-dialog-close" data-close="eventDialog" aria-label="Close">×</button>
+            </div>
+            <input type="hidden" id="eventId">
+            <div class="m-form-error" id="eventFormError" role="alert" hidden></div>
+
+            <div class="m-field">
+                <label for="eventTitle">Title <span>*</span></label>
+                <input type="text" id="eventTitle" maxlength="200" placeholder="e.g. Sara's birthday dinner" required>
+            </div>
+            <div class="m-field">
+                <label for="eventDateTime">Date &amp; time <span>*</span></label>
+                <input type="datetime-local" id="eventDateTime" required>
+            </div>
+
+            <div class="m-dialog-actions">
+                <button type="button" class="m-btn m-btn-secondary" data-close="eventDialog">Cancel</button>
+                <button type="submit" class="m-btn m-btn-primary" id="saveEventBtn">Save Event</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Notification settings -->
+    <dialog class="m-dialog" id="notifyDialog" aria-labelledby="notifyDialogTitle">
+        <form id="notifyForm">
+            <div class="m-dialog-heading">
+                <div>
+                    <span class="m-eyebrow">NOTIFICATION SETTINGS</span>
+                    <h3 id="notifyDialogTitle">Reminder</h3>
+                </div>
+                <button type="button" class="m-dialog-close" data-close="notifyDialog" aria-label="Close">×</button>
+            </div>
+            <input type="hidden" id="notifyEventId">
+            <div class="m-form-error" id="notifyFormError" role="alert" hidden></div>
+
+            <label class="m-switch">
+                <input type="checkbox" id="notifyEnabled"> Remind me about this event
+            </label>
+            <div class="m-field">
+                <label for="notifyBefore">Remind me</label>
+                <select id="notifyBefore">
+                    <option value="0">At the event time</option>
+                    <option value="5">5 minutes before</option>
+                    <option value="10">10 minutes before</option>
+                    <option value="15">15 minutes before</option>
+                    <option value="30">30 minutes before</option>
+                    <option value="60">1 hour before</option>
+                    <option value="120">2 hours before</option>
+                    <option value="1440">1 day before</option>
+                    <option value="2880">2 days before</option>
+                </select>
+            </div>
+
+            <div class="m-dialog-actions">
+                <button type="button" class="m-btn m-btn-secondary" data-close="notifyDialog">Cancel</button>
+                <button type="submit" class="m-btn m-btn-primary" id="saveNotifyBtn">Save Settings</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Delete -->
+    <dialog class="m-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle">
+        <div class="m-dialog-heading">
+            <div>
+                <span class="m-eyebrow">CONFIRM DELETE</span>
+                <h3 id="deleteDialogTitle">Delete this event?</h3>
+            </div>
+            <button type="button" class="m-dialog-close" data-close="deleteDialog" aria-label="Close">×</button>
+        </div>
+        <p class="m-dialog-text"><strong id="deleteEventTitle"></strong> will be permanently removed. This action cannot be undone.</p>
+        <div class="m-form-error" id="deleteEventError" role="alert" hidden></div>
+        <div class="m-dialog-actions">
+            <button type="button" class="m-btn m-btn-secondary" data-close="deleteDialog">Cancel</button>
+            <button type="button" class="m-btn m-btn-danger" id="confirmDeleteBtn">Delete Event</button>
+        </div>
+    </dialog>
+
+    <script src="/Js/header.js"></script>
+    <script src="/Js/module-common.js"></script>
+    <script src="/Js/event.js"></script>
+</body>
+</html>

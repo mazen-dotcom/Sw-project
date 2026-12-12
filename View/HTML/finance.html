@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgets &amp; Expenses — Personal Assistant</title>
+    <link rel="stylesheet" href="/CSS/module.css">
+    <link rel="stylesheet" href="/CSS/finance.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-content m-page" id="pageContent">
+        <section class="m-heading">
+            <div>
+                <span class="m-eyebrow">BUDGETS &amp; EXPENSES</span>
+                <h2>Keep your spending on track</h2>
+                <p>Set budgets, record expenses, and get alerted before you go over.</p>
+            </div>
+            <div class="m-actions">
+                <button type="button" class="m-btn m-btn-secondary" id="addBudgetBtn">+ Add Budget</button>
+                <button type="button" class="m-btn m-btn-primary" id="addExpenseBtn">+ Add Expense</button>
+            </div>
+        </section>
+
+        <div class="m-alert" id="financeAlert" role="status" hidden></div>
+        <div class="fin-banners" id="budgetBanners" aria-live="assertive"></div>
+
+        <div class="fin-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="budgets" class="active">Budgets</button>
+            <button type="button" role="tab" data-tab="expenses">Expenses</button>
+        </div>
+
+        <!-- Tab A: Budgets -->
+        <section id="budgetsTab">
+            <div class="m-summary" aria-label="Budget summary">
+                <article class="m-summary-card">
+                    <span class="m-summary-label">Budgets</span>
+                    <strong class="m-summary-value" id="sumBudgets">0</strong>
+                </article>
+                <article class="m-summary-card">
+                    <span class="m-summary-label">Threshold Reached</span>
+                    <strong class="m-summary-value m-warn" id="sumThreshold">0</strong>
+                </article>
+                <article class="m-summary-card">
+                    <span class="m-summary-label">Over Budget</span>
+                    <strong class="m-summary-value m-bad" id="sumExceeded">0</strong>
+                </article>
+            </div>
+
+            <div class="m-panel">
+                <p class="m-loading" id="budgetsLoading">Loading your budgets...</p>
+                <div class="fin-grid" id="budgetsGrid"></div>
+                <div class="m-empty" id="budgetsEmpty" hidden>
+                    <h4>No budgets yet</h4>
+                    <p>Create a budget for a category to start tracking what you spend.</p>
+                    <button type="button" class="m-btn m-btn-primary" id="emptyAddBudgetBtn">Create Budget</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab B: Expenses -->
+        <section id="expensesTab" hidden>
+            <div class="m-panel">
+                <div class="fin-filters">
+                    <div class="m-field">
+                        <label for="filterPeriod">Period</label>
+                        <select id="filterPeriod">
+                            <option value="ALL">All time</option>
+                            <option value="WEEKLY">This week</option>
+                            <option value="MONTHLY">This month</option>
+                            <option value="SEMESTER">This semester</option>
+                            <option value="YEARLY">This year</option>
+                        </select>
+                    </div>
+                    <div class="m-field">
+                        <label for="filterCategory">Category</label>
+                        <select id="filterCategory"><option value="">All categories</option></select>
+                    </div>
+                    <div class="fin-total">
+                        <span>Total expenses</span>
+                        <strong id="expenseTotal">0.00</strong>
+                    </div>
+                </div>
+
+                <p class="m-loading" id="expensesLoading">Loading your expenses...</p>
+                <div class="fin-table-wrap" id="expensesTableWrap" hidden>
+                    <table class="fin-table">
+                        <thead>
+                            <tr><th>Date</th><th>Category</th><th>Description</th><th class="num">Amount</th><th></th></tr>
+                        </thead>
+                        <tbody id="expensesBody"></tbody>
+                    </table>
+                </div>
+                <div class="m-empty" id="expensesEmpty" hidden>
+                    <h4>No expenses found</h4>
+                    <p>Record an expense, or change the filters above.</p>
+                    <button type="button" class="m-btn m-btn-primary" id="emptyAddExpenseBtn">Record Expense</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Budget dialog -->
+    <dialog class="m-dialog" id="budgetDialog" aria-labelledby="budgetDialogTitle">
+        <form id="budgetForm">
+            <div class="m-dialog-heading">
+                <div>
+                    <span class="m-eyebrow">BUDGET DETAILS</span>
+                    <h3 id="budgetDialogTitle">Create Budget</h3>
+                </div>
+                <button type="button" class="m-dialog-close" data-close="budgetDialog" aria-label="Close">×</button>
+            </div>
+            <input type="hidden" id="budgetId">
+            <div class="m-form-error" id="budgetFormError" role="alert" hidden></div>
+
+            <div class="m-field">
+                <label for="budgetCategory">Category <span>*</span></label>
+                <input type="text" id="budgetCategory" list="categoryList" maxlength="100" placeholder="e.g. Food" required>
+            </div>
+            <div class="m-row">
+                <div class="m-field">
+                    <label for="budgetPeriod">Period <span>*</span></label>
+                    <select id="budgetPeriod" required>
+                        <option value="WEEKLY">Weekly</option>
+                        <option value="MONTHLY" selected>Monthly</option>
+                        <option value="SEMESTER">Semester</option>
+                        <option value="YEARLY">Yearly</option>
+                    </select>
+                </div>
+                <div class="m-field">
+                    <label for="budgetAmount">Allocated amount <span>*</span></label>
+                    <input type="number" id="budgetAmount" min="0.01" step="0.01" placeholder="1000.00" required>
+                </div>
+            </div>
+            <div class="m-field">
+                <label for="budgetThreshold">Alert threshold (%)</label>
+                <input type="number" id="budgetThreshold" min="1" max="100" step="1" value="80">
+                <small>You'll get an alert when spending reaches this share of the budget.</small>
+            </div>
+
+            <div class="m-dialog-actions">
+                <button type="button" class="m-btn m-btn-secondary" data-close="budgetDialog">Cancel</button>
+                <button type="submit" class="m-btn m-btn-primary" id="saveBudgetBtn">Save Budget</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Expense dialog -->
+    <dialog class="m-dialog" id="expenseDialog" aria-labelledby="expenseDialogTitle">
+        <form id="expenseForm">
+            <div class="m-dialog-heading">
+                <div>
+                    <span class="m-eyebrow">EXPENSE DETAILS</span>
+                    <h3 id="expenseDialogTitle">Record Expense</h3>
+                </div>
+                <button type="button" class="m-dialog-close" data-close="expenseDialog" aria-label="Close">×</button>
+            </div>
+            <input type="hidden" id="expenseId">
+            <div class="m-form-error" id="expenseFormError" role="alert" hidden></div>
+
+            <div class="m-row">
+                <div class="m-field">
+                    <label for="expenseAmount">Amount <span>*</span></label>
+                    <input type="number" id="expenseAmount" min="0.01" step="0.01" placeholder="25.00" required>
+                </div>
+                <div class="m-field">
+                    <label for="expenseDate">Date <span>*</span></label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+            </div>
+            <div class="m-field">
+                <label for="expenseCategory">Category <span>*</span></label>
+                <input type="text" id="expenseCategory" list="categoryList" maxlength="100" placeholder="e.g. Food" required>
+            </div>
+            <div class="m-field">
+                <label for="expenseDescription">Description</label>
+                <input type="text" id="expenseDescription" maxlength="500" placeholder="Optional">
+            </div>
+
+            <div class="m-dialog-actions">
+                <button type="button" class="m-btn m-btn-secondary" data-close="expenseDialog">Cancel</button>
+                <button type="submit" class="m-btn m-btn-primary" id="saveExpenseBtn">Save Expense</button>
+            </div>
+        </form>
+    </dialog>
+
+    <datalist id="categoryList"></datalist>
+
+    <!-- Delete (budget or expense) -->
+    <dialog class="m-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle">
+        <div class="m-dialog-heading">
+            <div>
+                <span class="m-eyebrow">CONFIRM DELETE</span>
+                <h3 id="deleteDialogTitle">Delete this item?</h3>
+            </div>
+            <button type="button" class="m-dialog-close" data-close="deleteDialog" aria-label="Close">×</button>
+        </div>
+        <p class="m-dialog-text"><strong id="deleteLabel"></strong> will be permanently removed. This action cannot be undone.</p>
+        <div class="m-form-error" id="deleteError" role="alert" hidden></div>
+        <div class="m-dialog-actions">
+            <button type="button" class="m-btn m-btn-secondary" data-close="deleteDialog">Cancel</button>
+            <button type="button" class="m-btn m-btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+    </dialog>
+
+    <script src="/Js/header.js"></script>
+    <script src="/Js/module-common.js"></script>
+    <script src="/Js/finance.js"></script>
+</body>
+</html>

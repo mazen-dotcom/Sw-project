@@ -1,0 +1,18 @@
+.ev-filter { display: inline-flex; border: 1px solid var(--border-color, #e2e8f0); border-radius: 8px; overflow: hidden; }
+.ev-filter button { padding: 7px 14px; border: 0; background: #fff; font: inherit; font-size: 12px; font-weight: 600; color: var(--text-secondary, #475569); cursor: pointer; }
+.ev-filter button.active { background: var(--accent, #2563eb); color: #fff; }
+
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.ev-grid:empty { display: none; }
+.ev-card { display: flex; flex-direction: column; padding: 19px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 11px; background: #fff; }
+.ev-card.is-past { background: #f8fafc; }
+.ev-card.is-past h4 { color: var(--text-secondary, #475569); }
+.ev-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.ev-card-top h4 { overflow-wrap: anywhere; font-size: 16px; line-height: 1.45; }
+.ev-when { margin-bottom: 14px; color: var(--text-secondary, #475569); font-size: 13px; }
+.ev-when strong { color: var(--text-primary, #0f172a); font-weight: 600; }
+.ev-remind { display: inline-flex; align-self: flex-start; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.ev-remind.on { color: var(--info, #0284c7); background: var(--info-bg, #f0f9ff); border: 1px solid var(--info-border, #bae6fd); }
+.ev-remind.off { color: #64748b; background: #f1f5f9; border: 1px solid var(--border-color, #e2e8f0); }
+.ev-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.ev-actions .m-btn { flex: 1; min-width: 80px; }

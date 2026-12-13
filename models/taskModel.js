@@ -15,6 +15,25 @@ async function findAll(userId) {
 }
 
 
+async function findPending(userId) {
+
+    const [rows] = await db.execute(
+        `SELECT
+            TaskId AS taskId,
+            Title AS title,
+            DATE_FORMAT(DueDate, '%Y-%m-%dT%H:%i:%s') AS dueDate,
+            Priority AS priority,
+            Status AS status
+         FROM Tasks
+         WHERE UserId = ? AND Status IN ('TODO', 'IN_PROGRESS')
+         ORDER BY DueDate ASC`,
+        [userId]
+    );
+
+    return rows;
+}
+
+
 async function findById(id, userId) {
 
     const [rows] = await db.execute(
@@ -147,6 +166,7 @@ async function checkTaskConflict(userId, dueDate, excludeId = null) {
 
 module.exports = {
     findAll,
+    findPending,
     findById,
     save,
     update,

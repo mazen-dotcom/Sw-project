@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtered Summaries — Personal Assistant</title>
+    <link rel="stylesheet" href="/CSS/summaries.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-content summaries-page" id="pageContent">
+        <section class="summaries-heading">
+            <div>
+                <span class="summaries-eyebrow">FILTERED SUMMARIES</span>
+                <h2>Reports at a glance</h2>
+                <p>Financial activity and goal progress, filtered by period and category.</p>
+            </div>
+            <button type="button" class="summary-btn summary-btn-secondary" id="refreshSummariesBtn">
+                Refresh Summary
+            </button>
+        </section>
+
+        <div class="summaries-alert" id="summariesAlert" role="alert" hidden></div>
+
+        <section class="filters-card" aria-labelledby="filtersTitle">
+            <div class="filters-heading">
+                <h3 id="filtersTitle">Filter Controls</h3>
+                <span>Changing a filter refreshes the summary automatically</span>
+            </div>
+            <div class="filters-row">
+                <div class="filter-field">
+                    <label for="periodFilter">Period</label>
+                    <select id="periodFilter">
+                        <option value="ALL">All Time</option>
+                        <option value="WEEKLY">This Week</option>
+                        <option value="MONTHLY" selected>This Month</option>
+                        <option value="SEMESTER">This Semester</option>
+                        <option value="YEARLY">This Year</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="ALL">All Categories</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <p class="summaries-loading" id="summariesLoading">Loading your summary...</p>
+
+        <section aria-labelledby="financialTitle">
+            <div class="section-heading">
+                <div>
+                    <span class="summaries-eyebrow">FINANCIAL ACTIVITY SUMMARY</span>
+                    <h3 id="financialTitle">Expenses &amp; Remaining Budget</h3>
+                </div>
+            </div>
+
+            <section class="financial-cards" aria-label="Financial summary cards">
+                <article class="summary-card">
+                    <span class="summary-label">Total Expenses</span>
+                    <strong class="summary-value" id="totalExpenses">0.00</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Allocated Budget</span>
+                    <strong class="summary-value" id="allocatedBudget">—</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Applicable Expenses</span>
+                    <strong class="summary-value" id="applicableExpenses">0.00</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Remaining Budget</span>
+                    <strong class="summary-value" id="remainingBudget">—</strong>
+                </article>
+            </section>
+
+            <article class="panel-card">
+                <header class="panel-header">
+                    <div>
+                        <h4>Applicable Budgets</h4>
+                        <span class="panel-subtitle">Budgets matching the selected period and category</span>
+                    </div>
+                    <span class="panel-count" id="budgetsCount">0</span>
+                </header>
+                <div class="panel-body">
+                    <div class="summaries-empty" id="noBudgetMessage">
+                        No budget defined for the selected filter.
+                    </div>
+                    <div class="budgets-grid" id="budgetsList"></div>
+                </div>
+            </article>
+        </section>
+
+        <section aria-labelledby="goalSummaryTitle">
+            <div class="section-heading goal-section-heading">
+                <div>
+                    <span class="summaries-eyebrow">GOAL PROGRESS SUMMARY</span>
+                    <h3 id="goalSummaryTitle">Goal Completion</h3>
+                </div>
+            </div>
+
+            <section class="goal-stats" aria-label="Goal completion metrics">
+                <article class="summary-card">
+                    <span class="summary-label">Total Goals</span>
+                    <strong class="summary-value" id="totalGoals">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Completed Goals</span>
+                    <strong class="summary-value summary-success" id="completedGoals">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Average Progress</span>
+                    <strong class="summary-value" id="averageProgress">0%</strong>
+                </article>
+            </section>
+
+            <article class="panel-card">
+                <header class="panel-header">
+                    <div>
+                        <h4>Goal Progress</h4>
+                        <span class="panel-subtitle">Progress toward your targets</span>
+                    </div>
+                    <span class="panel-count" id="goalsCount">0</span>
+                </header>
+                <div class="panel-body">
+                    <div class="goals-grid" id="goalsGrid"></div>
+                    <div class="summaries-empty" id="goalsEmpty" hidden>
+                        No goals yet.
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="/Js/header.js"></script>
+    <script src="/Js/summaries.js"></script>
+</body>
+</html>

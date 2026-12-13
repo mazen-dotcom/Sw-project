@@ -127,26 +127,7 @@ async function checkAppointmentConflict(
         appointmentParams
     );
 
-    // Find tasks whose due dates fall inside this appointment
-    const taskQuery = `
-        SELECT
-            TaskId AS id,
-            Title AS title,
-            DueDate AS startTime,
-            DueDate AS endTime,
-            'Task' AS type
-        FROM Tasks
-        WHERE UserId = ?
-        AND DueDate >= ?
-        AND DueDate < ?
-    `;
-
-    const [tasks] = await db.execute(
-        taskQuery,
-        [userId, startTime, endTime]
-    );
-
-    return [...appointments, ...tasks];
+    return appointments;
 }
 
 

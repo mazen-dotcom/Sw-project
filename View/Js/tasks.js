@@ -263,6 +263,12 @@ async function saveTask(details) {
 
             pendingTask = details;
 
+            if (window.refreshNotifications) {
+                window.refreshNotifications();
+            } else if (window.headerReady) {
+                window.headerReady.then(() => window.refreshNotifications?.());
+            }
+
             showTaskConflicts(data.conflicts);
 
             return;

@@ -44,6 +44,14 @@
                 type: kind
             });
         });
+
+        if ((alerts || []).length > 0) {
+            if (window.refreshNotifications) {
+                window.refreshNotifications();
+            } else if (window.headerReady) {
+                window.headerReady.then(() => window.refreshNotifications?.());
+            }
+        }
     }
 
     /* ---------- Budgets ---------- */

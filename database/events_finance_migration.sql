@@ -1,0 +1,12 @@
+USE `sw_project`;
+
+ALTER TABLE `Events`
+    ADD COLUMN IF NOT EXISTS `ReminderSent` TINYINT(1) NOT NULL DEFAULT 0;
+
+ALTER TABLE `Budgets`
+    ADD COLUMN IF NOT EXISTS `Threshold` DECIMAL(5, 2) NOT NULL DEFAULT 80.00;
+ALTER TABLE `Budgets`
+    ADD COLUMN IF NOT EXISTS `LastAlertStatus` VARCHAR(30) NOT NULL DEFAULT 'BELOW_THRESHOLD';
+
+ALTER TABLE `Expenses`
+    ADD INDEX IF NOT EXISTS `idx_expenses_user_date` (`UserId`, `ExpenseDate`);

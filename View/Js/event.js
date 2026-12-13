@@ -211,13 +211,24 @@
             const data = await api("/api/events/reminders");
             const seen = getSeen();
 
+            let hasNewReminder = false;
+
             data.reminders.forEach((reminder) => {
                 if (seen.has(reminder.notificationId)) return;
                 seen.add(reminder.notificationId);
+                hasNewReminder = true;
                 toast({ title: "Event reminder", message: reminder.message, type: "info" });
             });
 
             saveSeen(seen);
+
+            if (hasNewReminder) {
+                if (window.refreshNotifications) {
+                    window.refreshNotifications();
+                } else if (window.headerReady) {
+                    window.headerReady.then(() => window.refreshNotifications?.());
+                }
+            }
         } catch { /* الـ polling ما يزعجش المستخدم */ }
     }
 

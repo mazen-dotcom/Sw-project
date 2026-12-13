@@ -1,0 +1,436 @@
+:root {
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --success-border: #a7f3d0;
+    --accent-hover: #1d4ed8;
+}
+
+#header {
+    display: contents;
+}
+
+.summaries-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.summaries-heading,
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+}
+
+.summaries-heading h2,
+.section-heading h3 {
+    margin: 5px 0 8px;
+    color: var(--text-primary, #0f172a);
+    font-size: 26px;
+}
+
+.section-heading h3 {
+    font-size: 20px;
+}
+
+.summaries-heading p {
+    margin: 0;
+    color: var(--text-secondary, #475569);
+    font-size: 14px;
+}
+
+.summaries-eyebrow {
+    color: var(--accent, #2563eb);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+}
+
+.summary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text-primary, #0f172a);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.summary-btn:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.summary-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.summaries-alert {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid var(--danger-border, #fecaca);
+    border-radius: 8px;
+    background: var(--danger-bg, #fef2f2);
+    color: var(--danger, #dc2626);
+    font-size: 13px;
+}
+
+.filters-card,
+.panel-card {
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm, none);
+}
+
+.filters-card {
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.filters-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.filters-heading h3 {
+    font-size: 16px;
+}
+
+.filters-heading span {
+    color: var(--text-secondary, #475569);
+    font-size: 12px;
+    text-align: right;
+}
+
+.filters-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filter-field label {
+    color: var(--text-primary, #0f172a);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.filter-field select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text-primary, #0f172a);
+    font: inherit;
+    font-size: 13px;
+}
+
+.filter-field select:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.18);
+    border-color: var(--accent, #2563eb);
+}
+
+.summaries-loading {
+    margin-bottom: 16px;
+    color: var(--text-secondary, #475569);
+    font-size: 13px;
+}
+
+.financial-cards,
+.goal-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.goal-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm, none);
+}
+
+.summary-label {
+    color: var(--text-secondary, #475569);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.summary-value {
+    color: var(--accent, #2563eb);
+    font-size: 25px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.summary-value.is-negative {
+    color: var(--danger, #dc2626);
+}
+
+.summary-success {
+    color: var(--success, #059669);
+}
+
+.panel-card {
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.panel-header h4 {
+    font-size: 15px;
+}
+
+.panel-subtitle {
+    display: block;
+    margin-top: 3px;
+    color: var(--text-secondary, #475569);
+    font-size: 11px;
+}
+
+.panel-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: var(--accent, #2563eb);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.panel-body {
+    padding: 18px;
+}
+
+.budgets-grid,
+.goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+}
+
+.budgets-grid:empty,
+.goals-grid:empty {
+    display: none;
+}
+
+.budget-card,
+.goal-card {
+    padding: 17px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 11px;
+    background: #ffffff;
+}
+
+.budget-card.is-exceeded {
+    border-color: var(--danger-border, #fecaca);
+    background: var(--danger-bg, #fef2f2);
+}
+
+.budget-card.is-threshold {
+    border-color: #fde68a;
+    background: #fffbeb;
+}
+
+.budget-card-top,
+.goal-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.budget-card-top h5,
+.goal-card-top h5 {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.budget-period,
+.goal-deadline {
+    color: var(--text-secondary, #475569);
+    font-size: 12px;
+}
+
+.budget-status {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: var(--accent, #2563eb);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.budget-status.THRESHOLD_REACHED {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.budget-status.EXCEEDED {
+    background: #fee2e2;
+    color: var(--danger, #dc2626);
+}
+
+.budget-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.budget-metric-label {
+    display: block;
+    color: var(--text-secondary, #475569);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.budget-metric-value {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.budget-metric-value.is-negative {
+    color: var(--danger, #dc2626);
+}
+
+.goal-card.is-complete {
+    border-color: var(--success-border, #a7f3d0);
+    background: var(--success-bg, #ecfdf5);
+}
+
+.goal-progress-label,
+.goal-progress-values {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.goal-progress-label {
+    margin-bottom: 8px;
+    color: var(--text-secondary, #475569);
+}
+
+.goal-progress-label strong {
+    color: var(--accent, #2563eb);
+    font-size: 14px;
+}
+
+.goal-progress-track {
+    height: 9px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e2e8f0;
+}
+
+.goal-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent, #2563eb);
+    transition: width 0.25s ease;
+}
+
+.goal-progress-fill.completed {
+    background: var(--success, #059669);
+}
+
+.goal-progress-values {
+    margin-top: 8px;
+    color: var(--text-secondary, #475569);
+}
+
+.summaries-empty {
+    padding: 28px 18px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    color: var(--text-secondary, #475569);
+    font-size: 13px;
+    text-align: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.goal-section-heading {
+    margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+    .financial-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .summaries-heading,
+    .filters-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filters-heading span {
+        text-align: left;
+    }
+
+    .filters-row,
+    .financial-cards,
+    .goal-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-metrics {
+        grid-template-columns: 1fr;
+    }
+}

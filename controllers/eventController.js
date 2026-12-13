@@ -4,7 +4,7 @@ const { requireUser, parseBody } = require("../utils/controllerHelpers");
 const { isValidUuid, toNumber } = require("../utils/validation");
 const eventModel = require("../models/eventModel");
 const notificationModel = require("../models/notificationModel");
-const reminderService = require("../services/eventReminderService");
+const reminderService = require("../Services/eventReminderService");
 
 const MAX_NOTIFY_MINUTES = 10080; // أسبوع
 const DATE_TIME_PATTERN = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/;

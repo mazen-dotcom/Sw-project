@@ -21,16 +21,36 @@ function determineBudgetStatus(allocatedAmount, spentAmount, thresholdRatio = DE
     return "BELOW_THRESHOLD";
 }
 
+function normalizeAppointment(appointment) {
+    return {
+        appointmentId: appointment.appointmentId ?? appointment.AppointmentId,
+        title: appointment.title ?? appointment.Title,
+        startTime: appointment.startTime ?? appointment.StartTime,
+        endTime: appointment.endTime ?? appointment.EndTime,
+        location: appointment.location ?? appointment.Location
+    };
+}
+
+function normalizeTask(task) {
+    return {
+        taskId: task.taskId ?? task.TaskId,
+        title: task.title ?? task.Title,
+        dueDate: task.dueDate ?? task.DueDate,
+        priority: task.priority ?? task.Priority,
+        status: task.status ?? task.Status
+    };
+}
+
 function buildDashboardSummary(allSections) {
     const unavailableSections = Array.isArray(allSections.unavailableSections)
         ? [...allSections.unavailableSections]
         : [];
 
     const upcomingAppointments = Array.isArray(allSections.upcomingAppointments)
-        ? allSections.upcomingAppointments
+        ? allSections.upcomingAppointments.map(normalizeAppointment)
         : [];
     const pendingTasks = Array.isArray(allSections.pendingTasks)
-        ? allSections.pendingTasks
+        ? allSections.pendingTasks.map(normalizeTask)
         : [];
     const activeGoals = Array.isArray(allSections.activeGoals)
         ? allSections.activeGoals

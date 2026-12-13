@@ -211,6 +211,8 @@ async function markAllNotificationsAsRead(headerContainer, button) {
 }
 
 function setupNotifications(headerContainer) {
+    window.refreshNotifications = () => loadNotifications(headerContainer);
+
     const notificationList = headerContainer.querySelector("#notificationList");
     const markAllButton = headerContainer.querySelector("#clearUnreadBtn");
 

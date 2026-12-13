@@ -15,43 +15,43 @@ async function EventRoutes(req, res, pathname) {
         const html = fs.readFileSync(filePath);
 
         res.writeHead(200, { "Content-Type": "text/html" });
-        res.end(html);
-        return true;
+
+        return res.end(html) ;
     }
 
     // Events API
     if (req.method === "GET" && routePath === "/api/events") {
-        await eventController.getEvents(req, res);
-        return true;
+       return  await eventController.getEvents(req, res);
+
     }
 
     if (req.method === "POST" && routePath === "/api/events") {
-        await eventController.createEvent(req, res);
-        return true;
+       return  await eventController.createEvent(req, res);
+
     }
 
     if (req.method === "GET" && routePath === "/api/events/reminders") {
-        await eventController.getReminders(req, res);
-        return true;
+      return   await eventController.getReminders(req, res);
+
     }
 
     const settingsRoute = routePath.match(/^\/api\/events\/([^/]+)\/notifications$/);
 
     if (settingsRoute && req.method === "PUT") {
-        await eventController.configureNotifications(req, res, settingsRoute[1]);
-        return true;
+       return  await eventController.configureNotifications(req, res, settingsRoute[1]);
+
     }
 
     const eventRoute = routePath.match(/^\/api\/events\/([^/]+)$/);
 
     if (eventRoute && req.method === "PUT") {
-        await eventController.modifyEvent(req, res, eventRoute[1]);
-        return true;
+      return   await eventController.modifyEvent(req, res, eventRoute[1]);
+
     }
 
     if (eventRoute && req.method === "DELETE") {
-        await eventController.deleteEvent(req, res, eventRoute[1]);
-        return true;
+      return   await eventController.deleteEvent(req, res, eventRoute[1]);
+
     }
 
     return false;

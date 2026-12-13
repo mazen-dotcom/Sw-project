@@ -3,11 +3,14 @@ const userRoutes = require("./routes/userRoutes");
 const dashboardRoutes = require("./routes/dashboardRoute");
 const profileRoutes = require("./routes/profileRoute");
 const goalRoutes = require("./routes/goalRoute");
+const appointmentRoutes = require("./routes/appointmentRoutes");
+const taskRoutes = require("./routes/taskRoutes");
 const eventRoutes = require("./routes/eventRoute");
 const financeRoutes = require("./routes/financeRoute");
+const summaryRoutes = require("./routes/summaryRoute");
 const notificationRoutes = require("./routes/notificationRoute");
 const sendResponse = require("./utils/sendResponse");
-const { startReminderScheduler } = require("./services/eventReminderService");
+const { startReminderScheduler } = require("./Services/eventReminderService");
 
 const server = http.createServer(async (req, res) => {
     try {
@@ -26,11 +29,23 @@ const server = http.createServer(async (req, res) => {
         }
 
         if (!res.writableEnded) {
+            await appointmentRoutes(req, res);
+        }
+
+        if (!res.writableEnded) {
+            await taskRoutes(req, res);
+        }
+
+        if (!res.writableEnded) {
             await eventRoutes(req, res);
         }
 
         if (!res.writableEnded) {
             await financeRoutes(req, res);
+        }
+
+        if (!res.writableEnded) {
+            await summaryRoutes(req, res);
         }
 
         if (!res.writableEnded) {

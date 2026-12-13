@@ -2,6 +2,7 @@
 const { randomUUID } = require("crypto");
 
 const Task = require("../models/taskModel");
+const notificationModel = require("../models/notificationModel");
 
 const { sendJSON, readBody } = require("../helpers");
 
@@ -53,6 +54,37 @@ function requireUser(req, res) {
     }
 
     return userId;
+}
+
+function formatConflictDateTime(value) {
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(value);
+    }
+
+    return date.toLocaleString(undefined, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+    });
+}
+
+async function notifyTaskAppointmentConflicts(userId, taskTitle, conflicts) {
+
+    const appointmentConflicts = conflicts.filter((conflict) => conflict.type === "Appointment");
+
+    for (const conflict of appointmentConflicts) {
+        await notificationModel.createNotification({
+            notificationId: randomUUID(),
+            userId,
+            type: "CONFLICT_ALERT",
+            message: `Task "${taskTitle}" overlaps with Appointment "${conflict.title}" (${formatConflictDateTime(conflict.startTime)} – ${formatConflictDateTime(conflict.endTime)}).`
+        });
+    }
 }
 
 
@@ -144,6 +176,12 @@ async function createTask(req, res) {
 
     if (conflicts.length > 0 && details.allowConflict !== true) {
 
+        try {
+            await notifyTaskAppointmentConflicts(userId, details.Title.trim(), conflicts);
+        } catch (error) {
+            console.error("Conflict notification failed:", error.message);
+        }
+
         return sendJSON(res, 409, {
             success: false,
             hasConflict: true,
@@ -209,6 +247,12 @@ async function updateTask(req, res, id) {
     );
 
     if (conflicts.length > 0 && details.allowConflict !== true) {
+
+        try {
+            await notifyTaskAppointmentConflicts(userId, details.Title.trim(), conflicts);
+        } catch (error) {
+            console.error("Conflict notification failed:", error.message);
+        }
 
         return sendJSON(res, 409, {
             success: false,

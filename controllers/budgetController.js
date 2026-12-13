@@ -3,7 +3,7 @@ const sendResponse = require("../utils/sendResponse");
 const { requireUser, parseBody } = require("../utils/controllerHelpers");
 const { isValidUuid, toNumber } = require("../utils/validation");
 const budgetModel = require("../models/budgetModel");
-const alertService = require("../services/budgetAlertService");
+const alertService = require("../Services/budgetAlertService");
 
 const PERIODS = ["WEEKLY", "MONTHLY", "SEMESTER", "YEARLY"];
 const MAX_AMOUNT = 1e12;
